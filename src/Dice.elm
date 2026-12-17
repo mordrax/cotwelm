@@ -68,3 +68,10 @@ d face =
 range : Int -> Int -> Generator Int
 range small large =
     Random.int (min small large) (max small large)
+
+
+{-| Expected value of a roll, used to compare weapons in the shop.
+-}
+average : Dice -> Float
+average { nDice, sides, bonus } =
+    toFloat (nDice * sides) / 2 + toFloat bonus
